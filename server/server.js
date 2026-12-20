@@ -186,15 +186,312 @@ const demoProducts = [
   }
 ];
 
+const additionalDemoProducts = [
+  {
+    "name": "Velocity X1 Neon",
+    "brand": "NXTSTEP",
+    "category": "Running",
+    "price": 150,
+    "salePrice": null,
+    "stock": 42,
+    "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=800",
+    "description": "Phiên bản chạy bộ phong cách neon. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Urban Glide Street",
+    "brand": "NXTSTEP",
+    "category": "Casual",
+    "price": 120,
+    "salePrice": 99,
+    "stock": 55,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800",
+    "description": "Giày phong cách đường phố hằng ngày. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": false,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Apex Predator Pro",
+    "brand": "Aethel",
+    "category": "Sneakers",
+    "price": 180,
+    "salePrice": null,
+    "stock": 35,
+    "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu sneaker thể thao dáng hiện đại. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Neon Flash Retro",
+    "brand": "Aethel",
+    "category": "Sneakers",
+    "price": 110,
+    "salePrice": 85,
+    "stock": 28,
+    "image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu phối màu lấy cảm hứng retro. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": false,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Stealth Runner Max",
+    "brand": "NXTSTEP",
+    "category": "Running",
+    "price": 160,
+    "salePrice": null,
+    "stock": 40,
+    "image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=800",
+    "description": "Thiết kế chạy bộ phong cách tối giản. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Cloud Walkers",
+    "brand": "Zenith",
+    "category": "Casual",
+    "price": 130,
+    "salePrice": null,
+    "stock": 64,
+    "image": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu giày thường ngày theo phong cách nhẹ nhàng. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": false,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Metro Court Classic",
+    "brand": "Aethel",
+    "category": "Sneakers",
+    "price": 125,
+    "salePrice": 105,
+    "stock": 48,
+    "image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu sneaker lấy cảm hứng từ giày sân bóng cổ điển. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Aero Knit Sprint",
+    "brand": "Zenith",
+    "category": "Running",
+    "price": 145,
+    "salePrice": null,
+    "stock": 38,
+    "image": "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&q=80&w=800",
+    "description": "Thiết kế chạy bộ với cảm hứng vải dệt. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Daybreak Low",
+    "brand": "NXTSTEP",
+    "category": "Casual",
+    "price": 95,
+    "salePrice": 79,
+    "stock": 72,
+    "image": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu cổ thấp phối cùng trang phục thường ngày. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": false,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Orbit High Street",
+    "brand": "Aethel",
+    "category": "Sneakers",
+    "price": 175,
+    "salePrice": null,
+    "stock": 24,
+    "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu sneaker streetwear lấy cảm hứng cổ cao. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Pulse Track 02",
+    "brand": "Zenith",
+    "category": "Running",
+    "price": 155,
+    "salePrice": 129,
+    "stock": 46,
+    "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu thể thao với phong cách năng động. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": false,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  },
+  {
+    "name": "Studio Minimal",
+    "brand": "NXTSTEP",
+    "category": "Casual",
+    "price": 105,
+    "salePrice": null,
+    "stock": 58,
+    "image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=800",
+    "description": "Mẫu giày đơn giản cho bộ sưu tập casual. Sản phẩm demo; hình ảnh, giá và tồn kho chỉ mang tính minh họa.",
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "isNewRelease": true,
+    "isBestSeller": false,
+    "rating": 0,
+    "reviews": 0,
+    "sold": 0
+  }
+];
+
 const seedDemoProducts = async () => {
   if (process.env.SEED_DEMO_PRODUCTS !== 'true') return;
   await sequelize.transaction(async (transaction) => {
-    const count = await Product.count({ transaction });
-    if (count !== 0) return;
-    await Product.bulkCreate(demoProducts.map(product => ({
-      ...product, rating: 0, reviews: 0, sold: 0
-    })), { transaction });
-    console.log(`Seeded ${demoProducts.length} demo products`);
+    // Serialize seed runs across concurrent server starts; keep existing rows untouched.
+    await sequelize.query('SELECT pg_advisory_xact_lock(8462026)', { transaction });
+    let added = 0;
+    for (const product of [...demoProducts, ...additionalDemoProducts]) {
+      const [, created] = await Product.findOrCreate({
+        where: { name: product.name, brand: product.brand },
+        defaults: { ...product, rating: 0, reviews: 0, sold: 0 },
+        transaction
+      });
+      if (created) added++;
+    }
+    console.log(`Seeded ${added} demo products; total catalog: ${await Product.count({ transaction })}`);
   });
 };
 
