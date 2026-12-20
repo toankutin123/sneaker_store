@@ -15,7 +15,7 @@ dotenv.config({ path: envPath });
 
 import express from 'express';
 import cors from 'cors';
-import { sequelize } from './models/index.js';
+import { sequelize, Product } from './models/index.js';
 import authRoutes from './routes/authRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
@@ -92,6 +92,112 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
+const demoProducts = [
+  {
+    name: 'Nike Air Max 270',
+    brand: 'Nike',
+    category: 'Running',
+    price: 160,
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800',
+    description: 'Boasting the first-ever Max Air unit created specifically for Nike Sportswear, the Nike Air Max 270 delivers an Air unit that absorbs and gives back energy with every springy step.',
+    sizes: ['8', '9', '10', '11', '12'],
+    stock: 50,
+    isNewRelease: true,
+    isBestSeller: true,
+    rating: 4.8,
+    reviews: 124,
+    sold: 856
+  },
+  {
+    name: 'Adidas Ultraboost 22',
+    brand: 'Adidas',
+    category: 'Running',
+    price: 190,
+    image: 'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&q=80&w=800',
+    description: 'Say hello to supreme energy return. The adidas Ultraboost 22 running shoes serve up comfort and responsiveness.',
+    sizes: ['7', '8', '9', '10', '11'],
+    stock: 45,
+    isNewRelease: false,
+    isBestSeller: true,
+    rating: 4.7,
+    reviews: 210,
+    sold: 1240
+  },
+  {
+    name: 'Nike Dunk Low Retro',
+    brand: 'Nike',
+    category: 'Sneakers',
+    price: 110,
+    image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=800',
+    description: 'Created for the hardwood but taken to the streets, the 80s b-ball icon returns with perfectly shined overlays and classic team colors.',
+    sizes: ['6', '7', '8', '9', '10'],
+    stock: 120,
+    isNewRelease: false,
+    isBestSeller: false,
+    rating: 4.9,
+    reviews: 350,
+    sold: 3420
+  },
+  {
+    name: 'Puma RS-X3 Puzzle',
+    brand: 'Puma',
+    category: 'Casual',
+    price: 120,
+    salePrice: 95,
+    image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=800',
+    description: 'Extreme. Exaggerated. Remixed. X marks extreme. Extrapolated from the archived RS design, we\'re stripping it down to the basics.',
+    sizes: ['8', '9', '10', '11', '12'],
+    stock: 30,
+    isNewRelease: false,
+    isBestSeller: false,
+    rating: 4.5,
+    reviews: 67,
+    sold: 580
+  },
+  {
+    name: 'Adidas Yeezy Boost 350 V2',
+    brand: 'Adidas',
+    category: 'Sneakers',
+    price: 230,
+    image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800',
+    description: 'The YEEZY BOOST 350 V2 features an upper composed of re-engineered Primeknit. The post-dyed monofilament side stripe is woven into the upper.',
+    sizes: ['9', '10', '11', '12'],
+    stock: 15,
+    isNewRelease: true,
+    isBestSeller: true,
+    rating: 4.9,
+    reviews: 540,
+    sold: 2100
+  },
+  {
+    name: 'Nike Air Force 1 \'07',
+    brand: 'Nike',
+    category: 'Casual',
+    price: 110,
+    image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&q=80&w=800',
+    description: 'The radiance lives on in the Nike Air Force 1 \'07, the b-ball OG that puts a fresh spin on what you know best.',
+    sizes: ['7', '8', '9', '10', '11', '12'],
+    stock: 200,
+    isNewRelease: false,
+    isBestSeller: true,
+    rating: 4.8,
+    reviews: 1200,
+    sold: 5420
+  }
+];
+
+const seedDemoProducts = async () => {
+  if (process.env.SEED_DEMO_PRODUCTS !== 'true') return;
+  await sequelize.transaction(async (transaction) => {
+    const count = await Product.count({ transaction });
+    if (count !== 0) return;
+    await Product.bulkCreate(demoProducts.map(product => ({
+      ...product, rating: 0, reviews: 0, sold: 0
+    })), { transaction });
+    console.log(`Seeded ${demoProducts.length} demo products`);
+  });
+};
+
 const startServer = async () => {
   try {
     await sequelize.authenticate();
@@ -100,6 +206,7 @@ const startServer = async () => {
     // Only sync if tables don't exist (don't use force: true in production!)
     await sequelize.sync();
     console.log('Database synchronized');
+    await seedDemoProducts();
 
     app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
   } catch (error) {
